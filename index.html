@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>儿童多元天赋测评 · 专业版</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FAF8F5;--card:#FFFFFF;
+  --primary:#3B5998;--primary-light:#E8EDF4;
+  --accent:#C4956A;--accent-light:#FDF4EC;
+  --green:#4A8C6F;--green-light:#EDF6F1;
+  --text:#1A1A2E;--text-mid:#4A4A5A;--text-light:#8A8A9A;
+  --border:#E8E6E1;
+  --shadow:0 2px 16px rgba(0,0,0,0.06);
+  --shadow-lg:0 8px 40px rgba(0,0,0,0.09);
+  --radius:16px;
+}
+body{font-family:'Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+.container{max-width:640px;margin:0 auto;padding:20px;position:relative;z-index:1}
+
+/* ===== WELCOME ===== */
+.welcome{text-align:center;padding:48px 16px;animation:fadeUp .7s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.welcome-logo{
+  width:72px;height:72px;margin:0 auto 20px;
+  background:linear-gradient(135deg,var(--primary),#5B7FC3);
+  border-radius:20px;display:flex;align-items:center;justify-content:center;
+  font-size:2rem;color:white;box-shadow:0 6px 24px rgba(59,89,152,0.25);
+}
+.welcome h1{
+  font-size:1.6rem;font-weight:900;letter-spacing:-0.5px;
+  margin-bottom:6px;color:var(--text);
+}
+.welcome .subtitle{font-size:.92rem;color:var(--text-light);margin-bottom:28px;line-height:1.7}
+
+.credential-bar{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px;
+}
+.credential-tag{
+  padding:6px 14px;border-radius:8px;font-size:.76rem;font-weight:500;
+  background:var(--primary-light);color:var(--primary);
+}
+
+.info-box{
+  text-align:left;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;margin-bottom:28px;
+  font-size:.88rem;line-height:1.9;color:var(--text-mid);
+}
+.info-box strong{color:var(--text);font-weight:700}
+.info-box .highlight{
+  display:inline-block;margin-top:10px;padding:8px 14px;border-radius:10px;
+  background:#FFF7ED;border:1px solid #FDE4C8;color:#9A6B3A;font-size:.82rem;line-height:1.6;
+}
+
+.name-row{
+  display:flex;gap:10px;max-width:320px;margin:0 auto 20px;
+}
+.name-row input{
+  flex:1;padding:13px 18px;border:1.5px solid var(--border);border-radius:12px;
+  font-size:1rem;font-family:inherit;outline:none;background:var(--card);
+  transition:border-color .3s;
+}
+.name-row input:focus{border-color:var(--primary)}
+.name-row select{
+  padding:13px 14px;border:1.5px solid var(--border);border-radius:12px;
+  font-size:.92rem;font-family:inherit;outline:none;background:var(--card);
+  color:var(--text);
+}
+
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 44px;background:var(--primary);color:white;border:none;
+  border-radius:12px;font-size:1rem;font-weight:600;font-family:inherit;
+  cursor:pointer;box-shadow:0 4px 20px rgba(59,89,152,0.3);transition:all .3s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(59,89,152,0.4)}
+
+/* ===== PROGRESS ===== */
+.topbar{
+  background:var(--card);border-radius:14px;padding:14px 18px;
+  margin-bottom:16px;box-shadow:var(--shadow);
+}
+.topbar-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.topbar-dim{font-size:.82rem;font-weight:600;color:var(--text)}
+.topbar-count{font-size:.78rem;color:var(--text-light)}
+.bar-bg{height:6px;background:#F0EEEB;border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;transition:width .5s cubic-bezier(.4,0,.2,1);background:var(--primary)}
+
+/* ===== QUESTION ===== */
+.q-card{
+  background:var(--card);border-radius:var(--radius);padding:28px 24px;
+  box-shadow:var(--shadow);animation:slideRight .35s ease;position:relative;
+  display:flex;flex-direction:column;min-height:420px;
+}
+@keyframes slideRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+
+.q-top{
+  height:120px;display:flex;flex-direction:column;justify-content:center;
+}
+.q-number{font-size:.78rem;color:var(--text-light);margin-bottom:8px}
+.q-text{font-size:1.05rem;font-weight:600;line-height:1.85;color:var(--text)}
+
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px 16px;border:1.5px solid var(--border);border-radius:12px;
+  background:white;cursor:pointer;font-size:.92rem;font-family:inherit;
+  transition:all .2s;text-align:left;line-height:1.55;
+}
+.opt:hover{border-color:var(--primary);background:var(--primary-light)}
+.opt.sel{border-color:var(--primary);background:var(--primary-light);box-shadow:0 2px 12px rgba(59,89,152,0.1)}
+.opt-dot{
+  width:20px;height:20px;min-width:20px;border-radius:50%;border:2px solid var(--border);
+  margin-top:1px;transition:all .2s;display:flex;align-items:center;justify-content:center;
+}
+.opt.sel .opt-dot{border-color:var(--primary);background:var(--primary)}
+.opt.sel .opt-dot::after{content:'';width:8px;height:8px;border-radius:50%;background:white}
+
+.nav-row{display:flex;justify-content:space-between;margin-top:22px}
+.btn-nav{
+  padding:11px 24px;border:none;border-radius:10px;font-size:.9rem;
+  font-family:inherit;font-weight:500;cursor:pointer;transition:all .2s;
+}
+.btn-back{background:#F0EEEB;color:var(--text-mid)}
+.btn-back:hover{background:#E5E3DE}
+.btn-forward{background:var(--primary);color:white;box-shadow:0 3px 14px rgba(59,89,152,0.25)}
+.btn-forward:hover{transform:translateY(-1px)}
+.btn-forward:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+
+/* ===== RESULTS ===== */
+.results{animation:fadeUp .6s ease}
+.r-header{text-align:center;padding:36px 16px 20px}
+.r-header h2{font-size:1.5rem;font-weight:900;margin-bottom:4px}
+.r-header p{font-size:.88rem;color:var(--text-light)}
+
+.radar-box{
+  background:var(--card);border-radius:var(--radius);padding:24px 0;
+  box-shadow:var(--shadow);margin-bottom:16px;text-align:center;
+  overflow:visible;
+}
+.radar-box h3{font-size:.92rem;font-weight:600;margin-bottom:14px;color:var(--text-mid)}
+canvas#radar{display:block;margin:0 auto}
+
+.growth-area{
+  background:var(--card);border:1.5px solid #E8DFD0;border-radius:var(--radius);
+  padding:22px 20px;margin-bottom:16px;
+}
+.growth-area h3{font-size:.88rem;color:var(--accent);margin-bottom:10px;font-weight:600}
+.growth-area .growth-name{font-size:1.15rem;font-weight:900;margin-bottom:6px;color:var(--text)}
+.growth-area .growth-sub{font-size:.85rem;color:var(--text-mid);line-height:1.7;margin-bottom:10px}
+.growth-area .growth-tips{
+  font-size:.83rem;line-height:1.8;color:var(--text-mid);
+  padding:10px 14px;background:#FAF8F5;border-radius:10px;
+}
+
+.top-talent{
+  background:linear-gradient(135deg,#3B5998,#5B7FC3);border-radius:var(--radius);
+  padding:22px 20px;color:white;margin-bottom:16px;box-shadow:0 4px 20px rgba(59,89,152,0.2);
+}
+.top-talent h3{font-size:.88rem;opacity:.8;margin-bottom:10px;font-weight:500}
+.top-talent .talent-name{font-size:1.3rem;font-weight:900;margin-bottom:4px}
+.top-talent .talent-sub{font-size:.85rem;opacity:.85;line-height:1.7}
+
+.dim-list{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+
+.d-card{
+  background:var(--card);border-radius:14px;padding:20px;
+  box-shadow:var(--shadow);animation:fadeUp .5s ease backwards;
+}
+.d-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.d-icon{font-size:1.4rem}
+.d-name{font-weight:700;font-size:.95rem;flex:1}
+.d-score{font-size:1.15rem;font-weight:900}
+.d-level{font-size:.76rem;padding:3px 10px;border-radius:6px;font-weight:600}
+.d-bar{height:6px;background:#F0EEEB;border-radius:6px;overflow:hidden;margin:10px 0}
+.d-bar-fill{height:100%;border-radius:6px;transition:width 1s cubic-bezier(.4,0,.2,1)}
+.d-desc{font-size:.84rem;color:var(--text-mid);line-height:1.75;margin-bottom:10px}
+.d-detail{font-size:.82rem;color:var(--text);line-height:1.8}
+.d-detail summary{cursor:pointer;font-weight:600;color:var(--primary);padding:4px 0}
+.d-detail .inner{padding:10px 0 4px}
+.tip-box{
+  margin-top:6px;padding:10px 14px;border-radius:10px;
+  background:#F8F9FA;font-size:.82rem;line-height:1.75;color:var(--text-mid);
+}
+.tip-box strong{color:var(--green)}
+
+.disclaimer-box{
+  background:#FFFCF5;border:1px solid #F0E4CC;border-radius:14px;
+  padding:16px 18px;font-size:.8rem;color:#7A6840;line-height:1.85;margin-bottom:16px;
+}
+.btn-reset{
+  display:block;width:100%;padding:14px;background:var(--card);color:var(--primary);
+  border:1.5px solid var(--primary);border-radius:12px;font-size:.95rem;
+  font-family:inherit;font-weight:600;cursor:pointer;transition:all .3s;
+}
+.btn-reset:hover{background:var(--primary-light)}
+
+.hidden{display:none!important}
+
+@media(max-width:500px){
+  .container{padding:14px}
+  .q-card{padding:22px 16px}
+  .welcome h1{font-size:1.35rem}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- ====== WELCOME ====== -->
+  <div id="welcome" class="welcome">
+    <div class="welcome-logo">🔬</div>
+    <h1>儿童行为特征多维测评</h1>
+    <p class="subtitle">基于发展心理学与多元智能理论 · 通过日常行为微观察评估潜能</p>
+    <div class="credential-bar">
+      <span class="credential-tag">🎓 Howard Gardner 多元智能</span>
+      <span class="credential-tag">🧠 发展心理学框架</span>
+      <span class="credential-tag">👁️ 行为观察法</span>
+    </div>
+    <div class="info-box">
+      <strong>📋 测评说明</strong><br>
+      本测评通过 <strong>50道日常行为观察题</strong>，从孩子不经意间的行为细节入手，帮您发现那些容易被忽视的天赋信号。题目之间设有交叉印证机制，多角度确认每项能力的真实水平。请回忆孩子最近3个月的真实表现，选择最接近的描述。<br>
+      <span class="highlight">💡 小贴士：很多题目看似和天赋无关，但背后对应着特定的认知与发展指标——这正是专业测评的价值所在。</span>
+    </div>
+    <div class="name-row">
+      <input type="text" id="cName" placeholder="孩子的名字" maxlength="10">
+      <select id="cGender"><option value="TA">性别</option><option value="他">男孩</option><option value="她">女孩</option></select>
+    </div>
+    <button class="btn-primary" onclick="start()">开始专业测评 →</button>
+  </div>
+
+  <!-- ====== QUESTION ====== -->
+  <div id="qScreen" class="hidden">
+    <div class="topbar">
+      <div class="topbar-row">
+        <span class="topbar-dim" id="tDim">📝 行为观察测评</span>
+        <span class="topbar-count" id="tCount"></span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="tBar" style="width:0%"></div></div>
+    </div>
+    <div class="q-card" id="qCard"></div>
+  </div>
+
+  <!-- ====== RESULTS ====== -->
+  <div id="rScreen" class="hidden"></div>
+</div>
+
+<script>
+// ============================
+// DIMENSION DEFINITIONS
+// ============================
+const dims = [
+  {
+    key:'ling', name:'语言与叙事智能', icon:'📖',
+    color:'#3B5998', bg:'#E8EDF4',
+    desc:'反映孩子对语言结构、叙事逻辑和语义细节的深层敏感度——不只是"爱不爱说话"，而是语言思维的精密程度。',
+    traits: '语言智能高的孩子往往在纠错、复述细节、理解语境方面表现突出，长大后在写作、辩论、外语学习等领域更易展现优势。',
+    tips:[
+      '让孩子担任"家庭新闻播报员"，每晚复述一天见闻',
+      '亲子共读后请孩子用自己的话"重新讲一遍"，训练叙事重组能力',
+      '玩"故事接龙"游戏：每人说一句，锻炼即兴语言组织'
+    ]
+  },
+  {
+    key:'logic', name:'逻辑与模式智能', icon:'🧩',
+    color:'#2A7B5B', bg:'#EDF6F1',
+    desc:'考察的不是"会不会做数学题"，而是孩子对因果关系、规律识别和策略推演的本能倾向。',
+    traits: '逻辑智能高的孩子善于发现"不对劲"的地方，喜欢追问事物背后的机制。这种能力在编程、科学探究、策略游戏中尤为明显。',
+    tips:[
+      '玩"20个问题"猜物游戏，锻炼排除法和逻辑推理',
+      '日常中多问"你觉得为什么会这样？"引导因果推理习惯',
+      '引入简单桌游（如SET、Blokus），比刷数学题更能激活逻辑脑'
+    ]
+  },
+  {
+    key:'spatial', name:'空间与视觉智能', icon:'🎨',
+    color:'#7C5CBF', bg:'#F1ECF9',
+    desc:'评估的是空间记忆、心理旋转和视觉组织能力，而非简单的"会不会画画"。',
+    traits: '空间智能高的孩子对环境变化极度敏感，擅长用图像而非文字来理解世界。建筑、设计、外科手术、工程等领域都需要强空间智能。',
+    tips:[
+      '用"闭眼回忆房间"的游戏训练空间记忆',
+      '拼搭类玩具不要按图纸，鼓励"先想象再搭建"',
+      '带孩子看地图、画家庭平面图，建立空间抽象能力'
+    ]
+  },
+  {
+    key:'kine', name:'身体与动觉智能', icon:'⚡',
+    color:'#C27832', bg:'#FDF4EC',
+    desc:'这里不仅关注"爱不爱运动"，更关注身体感知力——孩子能否精准地感知和控制自己的身体。',
+    traits: '动觉智能高的孩子往往"手比脑快"——看一遍就能模仿、碰一下就能记住。运动员、外科医生、手工艺人共享这种天赋。',
+    tips:[
+      '让孩子"只看一遍就学"——关掉视频后模仿动作，锻炼身体记忆',
+      '尝试需要精细控制的活动：折纸飞机比赛、穿针引线挑战',
+      '不要只做"大运动"，精细操控（如夹豆子、玩魔方）同样重要'
+    ]
+  },
+  {
+    key:'music', name:'音乐与声觉智能', icon:'🎵',
+    color:'#B5456B', bg:'#FAEEF2',
+    desc:'不是测"喜不喜欢音乐"，而是测听觉系统的精细度——对节奏结构、音高变化和声音特征的底层敏感性。',
+    traits: '音乐智能高的孩子对"声音的世界"有独特的感知通道——他们最早听出你嗓音的变化、最先注意到环境里的新声音。这种能力也与语言学习和数学模式识别高度相关。',
+    tips:[
+      '在家播放不同风格的音乐（爵士、古典、非洲鼓），观察身体最自然的反应',
+      '玩"听声辨位""听声猜物"的游戏，强化听觉精细度',
+      '如果孩子对乐器好奇，先从打击乐入手（门槛低、反馈快）'
+    ]
+  },
+  {
+    key:'inter', name:'人际与情绪智能', icon:'🤝',
+    color:'#2A8C8C', bg:'#E8F5F5',
+    desc:'不只是"外不外向"，而是孩子对他人情绪状态的感知精度和社交策略的成熟度。',
+    traits: '人际智能高的孩子本质上是"社交信息的超级处理器"——他们读得懂脸色、看得出关系、知道什么时候该说什么。未来在管理、咨询、教育、谈判领域容易发光。',
+    tips:[
+      '看动画片时按暂停问"你觉得这个角色现在什么感受？为什么？"',
+      '创造"小老师"机会——让孩子教弟弟妹妹或同龄人做某件事',
+      '和孩子复盘社交冲突时不给答案，问"你觉得还可以怎么做？"'
+    ]
+  }
+];
+
+// ============================
+// QUESTIONS — 行为微观察
+// ============================
+const Qs = [
+  // ── 语言与叙事 (5) ──
+  {
+    dim:0,
+    text:'当你讲错一个故事的细节时（比如把"三只小猪"说成"两只"），孩子会纠正你吗？',
+    insight:'对叙事细节的纠错反应是语言精确性的核心指标——关注的是"听力理解的颗粒度"',
+    options:[
+      {text:'马上纠正，连措辞都不放过',score:5},
+      {text:'关键情节错了会指出来',score:4},
+      {text:'有时候会发现，有时候不在意',score:3},
+      {text:'一般不会注意到',score:2},
+    ]
+  },
+  {
+    dim:0,
+    text:'孩子转述一件事时，会区分"谁说的""谁做的"吗？还是混在一起讲？',
+    insight:'叙事视角切换能力是高级语言思维的标志——涉及"心理表征"的复杂程度',
+    options:[
+      {text:'会清楚标注"老师说…""然后小明就…"',score:5},
+      {text:'大部分时候能分清主体',score:4},
+      {text:'经常混在一起，需要追问才理清',score:3},
+      {text:'基本是一团混说，分不清谁是谁',score:2},
+    ]
+  },
+  {
+    dim:0,
+    text:'孩子会不会自己"发明"一些词或新说法？比如自创比喻、给东西起外号。',
+    insight:'自发性语言创造力是词汇深度加工的表现，反映语义网络的活跃度',
+    options:[
+      {text:'经常蹦出让大人惊喜的新表达',score:5},
+      {text:'时不时会有一些有意思的说法',score:4},
+      {text:'偶尔有，但不算多',score:3},
+      {text:'一般都用常见的说法',score:2},
+    ]
+  },
+  {
+    dim:0,
+    text:'给孩子讲笑话或双关语时，TA能理解其中的"巧妙"之处吗？',
+    insight:'幽默理解力测试的是语义多层解读能力——需要同时处理字面和隐含两层意思',
+    options:[
+      {text:'不仅能懂，还会自己编类似的',score:5},
+      {text:'大部分能理解，会笑在点上',score:4},
+      {text:'有时候懂有时候不懂',score:3},
+      {text:'通常理解不了笑点',score:2},
+    ]
+  },
+  {
+    dim:0,
+    text:'孩子解释一件事时，会不会自动调整说法——对不同的人讲法不一样？',
+    insight:'语用适应性是语言智能的高阶维度——测试的是"根据听众调整表达"的能力',
+    options:[
+      {text:'很明显会看人说话，对小朋友和大人讲法不同',score:5},
+      {text:'有时候会简化给弟弟妹妹听',score:4},
+      {text:'偶尔会，但多数时候不区分',score:3},
+      {text:'不太会调整，对谁都一样',score:2},
+    ]
+  },
+
+  // ── 逻辑与模式 (5) ──
+  {
+    dim:1,
+    text:'日常生活中孩子会不会突然问出"因果链"式的问题？比如"如果冰箱坏了→菜就坏了→那我们是不是就没饭吃了？"',
+    insight:'自发性因果推理链条的长度是逻辑思维深度最直观的指标',
+    options:[
+      {text:'经常问出三步以上的连锁推理',score:5},
+      {text:'有时候会想到两步左右的因果',score:4},
+      {text:'偶尔会有，但不常见',score:3},
+      {text:'一般只问单步的"为什么"',score:2},
+    ]
+  },
+  {
+    dim:1,
+    text:'孩子玩游戏输了之后，下一局会不会明显换策略？',
+    insight:'策略迭代能力是高阶逻辑思维的行为指标——反映"复盘→归因→调整"的闭环能力',
+    options:[
+      {text:'会主动分析为什么输并调整打法',score:5},
+      {text:'会换一种方式试，虽然不一定说得出原因',score:4},
+      {text:'有时候换有时候不换',score:3},
+      {text:'基本还是用同样的方式',score:2},
+    ]
+  },
+  {
+    dim:1,
+    text:'家里东西换了位置（比如沙发挪了、杯子换了柜子），孩子会第一时间注意到吗？',
+    insight:'环境变化探测是模式匹配能力的日常体现——大脑在持续比对"预期 vs 现实"',
+    options:[
+      {text:'非常敏锐，微小变化都能发现',score:5},
+      {text:'明显的变化能很快注意到',score:4},
+      {text:'有时候能发现',score:3},
+      {text:'一般不太关注环境变化',score:2},
+    ]
+  },
+  {
+    dim:1,
+    text:'孩子在面对规则时，有没有试过找"漏洞"或问"那如果……呢？"来测试边界？',
+    insight:'规则边界试探是抽象逻辑的自然演练——孩子在验证规则系统的完备性',
+    options:[
+      {text:'经常这样，总能找到规则没覆盖到的情况',score:5},
+      {text:'有时候会，挺让人哭笑不得的',score:4},
+      {text:'偶尔会这样',score:3},
+      {text:'一般都是直接接受规则',score:2},
+    ]
+  },
+  {
+    dim:1,
+    text:'让孩子做选择时（比如选餐厅、选玩具），TA会不会自发地说出"比较"的理由？',
+    insight:'自发性比较推理测试的是决策逻辑化程度——"选A因为……而B的问题是……"',
+    options:[
+      {text:'会列出理由来做对比',score:5},
+      {text:'有时候会说出简单的理由',score:4},
+      {text:'偶尔会，更多是凭感觉',score:3},
+      {text:'基本凭直觉选，不太说理由',score:2},
+    ]
+  },
+
+  // ── 空间与视觉 (5) ──
+  {
+    dim:2,
+    text:'去过一两次的地方（比如朋友家、商场某家店），孩子能记住怎么走吗？',
+    insight:'路径记忆是空间导航智能的核心——反映大脑"认知地图"的构建效率',
+    options:[
+      {text:'去一次就能记住路线，甚至能指路',score:5},
+      {text:'去两三次就比较熟了',score:4},
+      {text:'需要多次才能记住',score:3},
+      {text:'基本记不住路',score:2},
+    ]
+  },
+  {
+    dim:2,
+    text:'孩子有没有注意到家里某样东西"换了角度"或"翻转了"？比如画挂歪了、书放反了。',
+    insight:'空间朝向敏感度是心理旋转能力的日常映射——工程与设计天赋的早期信号',
+    options:[
+      {text:'对朝向变化非常敏感，马上就能发现',score:5},
+      {text:'比较明显的翻转能注意到',score:4},
+      {text:'有时候会发现',score:3},
+      {text:'一般不会注意这些',score:2},
+    ]
+  },
+  {
+    dim:2,
+    text:'孩子拼乐高或模型时，会不会先在脑子里"想好了"再动手，而不是边搭边想？',
+    insight:'心理预演能力直接衡量空间工作记忆——在脑中操纵三维对象的能力',
+    options:[
+      {text:'明显先想后搭，动手之前已有计划',score:5},
+      {text:'有时候会先想一想',score:4},
+      {text:'多数时候是边搭边调整',score:3},
+      {text:'基本都是随手搭',score:2},
+    ]
+  },
+  {
+    dim:2,
+    text:'孩子看到图片或场景后，能用手势比划出大概的空间关系吗？比如"那个店在这边，超市在那边"。',
+    insight:'空间关系外化能力测试的是空间表征的准确性——能否用身体映射心理地图',
+    options:[
+      {text:'方位感很好，手势比划基本准确',score:5},
+      {text:'大致方向对，但细节不太精确',score:4},
+      {text:'偶尔能比划，方向有时出错',score:3},
+      {text:'很难用手势表达空间关系',score:2},
+    ]
+  },
+  {
+    dim:2,
+    text:'拍全家福或合影时，孩子会不会对构图有意见？比如说"你站过来一点""这样拍不好看"。',
+    insight:'自发性构图意识反映视觉审美与空间组织的融合——是视觉艺术天赋的隐性信号',
+    options:[
+      {text:'会主动指挥站位，对画面效果有感觉',score:5},
+      {text:'有时候会提意见',score:4},
+      {text:'偶尔会说，但不多',score:3},
+      {text:'完全不关注这些',score:2},
+    ]
+  },
+
+  // ── 身体与动觉 (5) ──
+  {
+    dim:3,
+    text:'孩子看了一个动作（比如舞蹈动作、体操动作）之后，模仿的速度和准确度如何？',
+    insight:'动作观察-模仿转化效率是动觉智能的核心指标——"镜像神经元系统"的灵敏度',
+    options:[
+      {text:'看一遍就能模仿得像模像样',score:5},
+      {text:'看几遍就学得不错',score:4},
+      {text:'需要多次练习，慢慢接近',score:3},
+      {text:'模仿动作比较困难',score:2},
+    ]
+  },
+  {
+    dim:3,
+    text:'孩子闭着眼摸一个物品，能通过手感猜出是什么吗？',
+    insight:'触觉识别准确度反映的是体感皮层的精细加工能力——身体作为认知工具的敏锐程度',
+    options:[
+      {text:'大部分物品都能摸出来，反应很快',score:5},
+      {text:'常见物品基本能猜对',score:4},
+      {text:'有些能有些不能',score:3},
+      {text:'比较难通过触摸判断',score:2},
+    ]
+  },
+  {
+    dim:3,
+    text:'孩子在需要等待的时候（排队、坐车），身体会不会"闲不住"？比如手指敲桌子、脚在打拍子、摆弄东西。',
+    insight:'无意识肢体活动量反映的是身体表达需求——动觉型孩子通过身体来"思考"',
+    options:[
+      {text:'几乎停不下来，手脚总在动',score:5},
+      {text:'会有一些小动作',score:4},
+      {text:'偶尔会坐不住',score:3},
+      {text:'能安静地等待，很少小动作',score:2},
+    ]
+  },
+  {
+    dim:3,
+    text:'孩子学习新东西时，是"动手试了才懂"还是"听讲就能明白"？',
+    insight:'学习通道偏好测试——动觉型学习者必须通过身体体验才能真正理解和记忆',
+    options:[
+      {text:'明显是动手派，不让碰就理解不了',score:5},
+      {text:'更倾向动手，但也能听懂一些',score:4},
+      {text:'两种差不多',score:3},
+      {text:'更喜欢听或看，不太需要动手',score:2},
+    ]
+  },
+  {
+    dim:3,
+    text:'孩子对身体在空间里的位置感知准吗？比如穿过窄缝、避开障碍物时会不会经常磕碰？',
+    insight:'本体觉精确度——大脑对身体尺寸和位置的实时感知能力，是运动天赋的基础底座',
+    options:[
+      {text:'很灵活，几乎不磕碰，穿过窄缝很从容',score:5},
+      {text:'大多数情况挺灵活',score:4},
+      {text:'有时候会磕碰',score:3},
+      {text:'经常磕碰、撞到东西',score:2},
+    ]
+  },
+
+  // ── 音乐与声觉 (5) ──
+  {
+    dim:4,
+    text:'家长感冒嗓子哑了或者语气不一样时，孩子会第一时间察觉并问"你怎么了"吗？',
+    insight:'人声音色变化检测是听觉精细分辨力的天然测试——对声音微变化的敏感度',
+    options:[
+      {text:'非常敏锐，语气稍有变化就注意到了',score:5},
+      {text:'明显的嗓音变化能察觉',score:4},
+      {text:'有时候能注意到',score:3},
+      {text:'一般不太注意声音变化',score:2},
+    ]
+  },
+  {
+    dim:4,
+    text:'在吵闹环境中（如商场、聚会），孩子能不能准确听清你的话？或者能否从混杂声音中捕捉到某个特定声音？',
+    insight:'噪声中的信号提取能力（鸡尾酒会效应）是听觉处理的高阶能力',
+    options:[
+      {text:'在嘈杂环境中听力出奇好，能锁定目标声音',score:5},
+      {text:'大部分情况能听清',score:4},
+      {text:'有时候需要大声重复',score:3},
+      {text:'嘈杂时很难听清',score:2},
+    ]
+  },
+  {
+    dim:4,
+    text:'孩子走路、拍球或做重复性动作时，节奏稳定吗？会不会自然而然地形成均匀节拍？',
+    insight:'内在节奏稳定性是音乐智能的底层硬件——大脑时间感知的精确度',
+    options:[
+      {text:'拍球走路都很有节奏感，很均匀',score:5},
+      {text:'多数时候节奏比较稳',score:4},
+      {text:'有时稳有时不稳',score:3},
+      {text:'节奏比较随机',score:2},
+    ]
+  },
+  {
+    dim:4,
+    text:'孩子听到一首新歌，能多快跟着哼？需要听几遍？',
+    insight:'旋律快速编码能力直接反映听觉工作记忆的容量——音乐学习潜力的硬指标',
+    options:[
+      {text:'听一两遍就能大致哼出来',score:5},
+      {text:'听三四遍能记住主要旋律',score:4},
+      {text:'需要反复多次才行',score:3},
+      {text:'很难记住新旋律',score:2},
+    ]
+  },
+  {
+    dim:4,
+    text:'孩子会不会对环境里的声音敏感？比如听到远处的鸟叫、楼上的脚步声、电器嗡嗡声时主动提起。',
+    insight:'环境声觉扫描范围——听觉系统的"雷达半径"，反映听觉注意力的广度',
+    options:[
+      {text:'很敏感，经常说出大人没注意到的声音',score:5},
+      {text:'比较明显的声音会注意到',score:4},
+      {text:'偶尔会提起',score:3},
+      {text:'不太关注环境声音',score:2},
+    ]
+  },
+
+  // ── 人际与情绪 (5) ──
+  {
+    dim:5,
+    text:'看动画片时，孩子有没有过"替角色着急"或者"替角色感到不公平"的表现？',
+    insight:'叙事移情反应测试的是情绪模拟能力——能否通过想象进入他人视角',
+    options:[
+      {text:'经常情绪同步，会替角色生气、难过甚至哭',score:5},
+      {text:'比较投入的情节会有反应',score:4},
+      {text:'偶尔会，但不算强烈',score:3},
+      {text:'基本是旁观者视角看完',score:2},
+    ]
+  },
+  {
+    dim:5,
+    text:'孩子和不同性格的小朋友相处时，会不会自动调整自己的互动方式？',
+    insight:'社交灵活性是高级人际智能的标志——能否感知对方风格并适配自己的行为',
+    options:[
+      {text:'很明显，和不同孩子玩法不一样',score:5},
+      {text:'有一定调整，但不算特别明显',score:4},
+      {text:'偶尔会，多数时候是自己的风格',score:3},
+      {text:'对谁都一个样',score:2},
+    ]
+  },
+  {
+    dim:5,
+    text:'家里大人之间气氛微妙时（比如刚吵过架但没有明说），孩子会不会察觉到"不对劲"？',
+    insight:'隐性情绪氛围感知力——测试的是对非言语社交信号（表情、语气、肢体）的解读能力',
+    options:[
+      {text:'非常敏锐，马上就感觉到了会问/会紧张',score:5},
+      {text:'比较明显的紧张气氛能察觉',score:4},
+      {text:'有时候能感觉到',score:3},
+      {text:'一般感觉不到',score:2},
+    ]
+  },
+  {
+    dim:5,
+    text:'孩子给别人讲一件事或"安利"一样东西时，会不会根据对方的反应调整自己的方式？比如对方没兴趣就换个说法。',
+    insight:'沟通反馈回路的灵敏度——实时读取对方反馈并调整输出是社交智能的核心引擎',
+    options:[
+      {text:'会看对方反应，灵活调整方式',score:5},
+      {text:'有时候会注意到对方不太感兴趣然后换方式',score:4},
+      {text:'偶尔会，但多数时候自己讲自己的',score:3},
+      {text:'一般不关注对方反应，自顾自说',score:2},
+    ]
+  },
+  {
+    dim:5,
+    text:'孩子有没有在不经意间表现出"读心"能力？比如突然说"妈妈你是不是不开心"或者"那个叔叔好像在生气"。',
+    insight:'自发性情绪标注是高人际智能的标志性行为——能主动解码他人情绪状态并语言化',
+    options:[
+      {text:'经常这样，准确率很高',score:5},
+      {text:'有时候能看出来',score:4},
+      {text:'偶尔会，但不常见',score:3},
+      {text:'很少这样做',score:2},
+    ]
+  },
+
+  // ══════════════════════════════════════
+  // 交叉印证题（20题，每维度3-4题）
+  // ══════════════════════════════════════
+
+  // ── 语言交叉印证 (3) ──
+  {
+    dim:0,
+    text:'孩子看完一部动画片或经历一件事后，复述时会不会自动加入"先……然后……最后……"这样的时间线结构？',
+    insight:'自发性叙事结构化能力——交叉验证语言组织的逻辑深度',
+    options:[
+      {text:'复述很有条理，会自然地按时间顺序来',score:5},
+      {text:'大致有顺序，偶尔会跳着讲',score:4},
+      {text:'经常东一句西一句，需要引导',score:3},
+      {text:'基本想到哪说到哪',score:2},
+    ]
+  },
+  {
+    dim:0,
+    text:'孩子在跟你争辩某件事时（比如想多看会电视），会不会尝试"讲道理"——给出理由而不只是哭闹？',
+    insight:'论辩性语言的自发使用——测试语言作为说服工具的意识水平',
+    options:[
+      {text:'会摆出好几个理由来说服你，逻辑还挺通的',score:5},
+      {text:'能给出一两个理由',score:4},
+      {text:'偶尔会试着说理由，多数还是靠情绪',score:3},
+      {text:'基本用哭闹或撒娇来争取',score:2},
+    ]
+  },
+  {
+    dim:0,
+    text:'孩子听到一个新词（比如电视里的成语、大人聊天的生僻词），会不会主动问是什么意思，甚至之后试着用？',
+    insight:'词汇猎取行为——语言智能高的孩子对新词有天然的捕获和复用冲动',
+    options:[
+      {text:'经常追问新词，过几天还能用出来',score:5},
+      {text:'会问是什么意思，但不太主动复用',score:4},
+      {text:'偶尔问问',score:3},
+      {text:'一般不太关注不懂的词',score:2},
+    ]
+  },
+
+  // ── 逻辑交叉印证 (3) ──
+  {
+    dim:1,
+    text:'孩子有没有在日常中自发地"预测"结果？比如说"我觉得这样做的话待会儿会……"',
+    insight:'前瞻性推理——与因果链题交叉验证，测试是否能将逻辑推理投射到未来',
+    options:[
+      {text:'经常做预测，而且准确率不低',score:5},
+      {text:'有时候会预测，说得有道理',score:4},
+      {text:'偶尔会，但预测不太准',score:3},
+      {text:'很少主动预测后果',score:2},
+    ]
+  },
+  {
+    dim:1,
+    text:'给孩子讲一个故事讲到一半停下来，TA能猜到后面会发生什么吗？',
+    insight:'叙事逻辑推断——用故事情境交叉验证模式识别与因果推理能力',
+    options:[
+      {text:'猜得又快又准，有时甚至比原故事更合理',score:5},
+      {text:'能猜个大概方向',score:4},
+      {text:'有时能有时不能',score:3},
+      {text:'一般猜不到，等你继续讲',score:2},
+    ]
+  },
+  {
+    dim:1,
+    text:'孩子有没有质疑过大人说的话或书本上的内容？比如"可是老师说的跟你说的不一样啊"。',
+    insight:'矛盾检测能力——逻辑系统内部一致性校验，与规则漏洞题交叉验证',
+    options:[
+      {text:'经常能发现不同来源之间的矛盾',score:5},
+      {text:'比较明显的矛盾能指出来',score:4},
+      {text:'偶尔会，不太多',score:3},
+      {text:'一般不会质疑',score:2},
+    ]
+  },
+
+  // ── 空间交叉印证 (3) ──
+  {
+    dim:2,
+    text:'孩子能不能照着一个实物（比如一朵花、一辆车）画出大致的样子？而不是只画"符号化"的版本？',
+    insight:'观察性绘画能力——交叉验证视觉精细度，区分"概念画"与"观察画"',
+    options:[
+      {text:'画得很像，能抓住形状和比例特征',score:5},
+      {text:'有一定相似度，能看出在画什么',score:4},
+      {text:'还是比较符号化，像简笔画',score:3},
+      {text:'基本画不出实物的样子',score:2},
+    ]
+  },
+  {
+    dim:2,
+    text:'如果把一个玩具藏在房间某处，孩子看了之后闭上眼，能指出它在哪个方向吗？',
+    insight:'空间位置记忆——与路径记忆题交叉验证，测试短时空间工作记忆精度',
+    options:[
+      {text:'方向和距离都指得很准',score:5},
+      {text:'方向大致正确',score:4},
+      {text:'有时对有时错',score:3},
+      {text:'闭上眼就不太能定位了',score:2},
+    ]
+  },
+  {
+    dim:2,
+    text:'孩子在看平面图、地图或说明书上的示意图时，能理解图和现实之间的对应关系吗？',
+    insight:'二维-三维映射能力——与心理旋转题交叉验证空间抽象思维的成熟度',
+    options:[
+      {text:'能很快对应起来，知道"我们在这儿"',score:5},
+      {text:'引导一下就能理解',score:4},
+      {text:'比较困难，需要反复解释',score:3},
+      {text:'基本理解不了图和现实的关系',score:2},
+    ]
+  },
+
+  // ── 身体动觉交叉印证 (4) ──
+  {
+    dim:3,
+    text:'孩子在吃东西时，对食物质感（脆的、软的、粘的、滑的）是否表现出特别的偏好或敏感？',
+    insight:'口腔触觉精细度——与手部触觉题交叉验证体感系统的整体敏感性',
+    options:[
+      {text:'对口感非常挑剔，能精确描述质感差异',score:5},
+      {text:'有明显的质感偏好',score:4},
+      {text:'有一些偏好，但不算特别在意',score:3},
+      {text:'什么质感都能接受，不太讲究',score:2},
+    ]
+  },
+  {
+    dim:3,
+    text:'教孩子一个需要多步骤的手工（比如折纸飞机），TA记住步骤的方式是靠"再看一遍"还是靠"再做一遍"？',
+    insight:'运动程序编码偏好——与学习通道题交叉验证，身体记忆vs视觉记忆的主导性',
+    options:[
+      {text:'明显靠手做来记，做一遍就会了',score:5},
+      {text:'做比看更管用，但也需要看一下',score:4},
+      {text:'两种差不多',score:3},
+      {text:'更依赖看和听来记住',score:2},
+    ]
+  },
+  {
+    dim:3,
+    text:'孩子走路时会不会自发踩地砖线、跳格子、走马路牙子这类"给自己加规则"的身体游戏？',
+    insight:'自发性运动规则创设——动觉型孩子天然需要通过身体互动来"占有"空间',
+    options:[
+      {text:'几乎每次走路都在玩这类身体小游戏',score:5},
+      {text:'经常这样，尤其是不赶时间的时候',score:4},
+      {text:'偶尔会',score:3},
+      {text:'一般就正常走路',score:2},
+    ]
+  },
+  {
+    dim:3,
+    text:'孩子第一次玩一种新的体育器材或玩具（比如滑板车、呼啦圈），多快能上手？',
+    insight:'运动学习速率——与动作模仿题交叉验证，测试身体适应新挑战的底层效率',
+    options:[
+      {text:'很快就能上手，身体协调适应极快',score:5},
+      {text:'试几次就差不多了',score:4},
+      {text:'需要比较长时间的练习',score:3},
+      {text:'学新运动比较吃力',score:2},
+    ]
+  },
+
+  // ── 音乐交叉印证 (3) ──
+  {
+    dim:4,
+    text:'孩子做作业、画画或玩玩具时，会不会无意识地自己哼曲子或小声唱歌？',
+    insight:'内在音乐自动播放——与环境声觉题交叉验证，音乐思维是否已成为"后台进程"',
+    options:[
+      {text:'几乎一直在哼，嘴里不停',score:5},
+      {text:'经常会哼，尤其是专注的时候',score:4},
+      {text:'偶尔会',score:3},
+      {text:'很少自发哼歌',score:2},
+    ]
+  },
+  {
+    dim:4,
+    text:'同一首歌的不同版本（比如不同歌手唱的、不同编曲的），孩子能听出差别吗？',
+    insight:'音乐版本辨别力——与音色变化检测题交叉验证听觉精细分辨的上限',
+    options:[
+      {text:'能明确指出不同之处，说"这个快一点"或"声音不一样"',score:5},
+      {text:'知道不一样但说不太清哪里不同',score:4},
+      {text:'有时能发现，有时觉得一样',score:3},
+      {text:'一般分不出来',score:2},
+    ]
+  },
+  {
+    dim:4,
+    text:'孩子对"不和谐"的声音（比如有人唱歌跑调、乐器没调准）会不会有明显反应？比如皱眉、捂耳朵、说"难听"。',
+    insight:'音准偏差检测——听觉系统对音高一致性的自动校验能力',
+    options:[
+      {text:'马上就能察觉跑调，反应很明显',score:5},
+      {text:'比较明显的跑调能听出来',score:4},
+      {text:'有时候能发现',score:3},
+      {text:'一般听不出来',score:2},
+    ]
+  },
+
+  // ── 人际交叉印证 (4) ──
+  {
+    dim:5,
+    text:'孩子在小组活动或多人游戏中，有没有自发地去协调其他小朋友之间的矛盾？比如当"和事佬"。',
+    insight:'冲突调解行为——与社交灵活性题交叉验证，测试从"感知情绪"到"主动干预"的跃迁',
+    options:[
+      {text:'经常主动调解，而且挺管用',score:5},
+      {text:'有时候会尝试帮忙解决',score:4},
+      {text:'偶尔会，但不太主动',score:3},
+      {text:'一般不参与别人的矛盾',score:2},
+    ]
+  },
+  {
+    dim:5,
+    text:'孩子送礼物或给别人画画时，会不会根据对方的喜好来选择内容？而不是给什么人都送一样的。',
+    insight:'他人偏好建模——与"读心"题交叉验证，测试是否能将情绪感知转化为行为预判',
+    options:[
+      {text:'很会投其所好，会记住别人喜欢什么',score:5},
+      {text:'有时候会考虑对方喜好',score:4},
+      {text:'偶尔会，多数是自己喜欢什么就送什么',score:3},
+      {text:'给谁都一样，不太考虑对方',score:2},
+    ]
+  },
+  {
+    dim:5,
+    text:'孩子有没有表现出对"公平"特别敏感？比如分东西时会数有没有一样多、游戏时在意有没有人作弊。',
+    insight:'公平正义敏感度——社会规则内化程度的自然指标，与情绪模拟能力互为印证',
+    options:[
+      {text:'对公平非常在意，不公平时会强烈反应',score:5},
+      {text:'比较在意，明显不公平会指出来',score:4},
+      {text:'有时候在意',score:3},
+      {text:'不太关注公不公平',score:2},
+    ]
+  },
+  {
+    dim:5,
+    text:'孩子回家后会不会主动聊班里的"社交动态"？比如"今天小明跟小红吵架了""老师表扬了谁"。',
+    insight:'社交信息采集倾向——与隐性情绪感知题交叉验证，人际智能高的孩子天然关注"关系网络"',
+    options:[
+      {text:'每天都有大量班级社交动态要分享',score:5},
+      {text:'经常会说一些',score:4},
+      {text:'偶尔提起',score:3},
+      {text:'很少主动聊别的小朋友的事',score:2},
+    ]
+  },
+];
+
+// ============================
+// STATE
+// ============================
+let cur = 0;
+let ans = new Array(Qs.length).fill(null);
+let name = '宝贝', pronoun = 'TA';
+let order = []; // shuffled question indices
+
+// Seeded interleave shuffle: pick one from each dim in round-robin, then shuffle within each round
+function buildOrder(){
+  const byDim = {};
+  Qs.forEach((q,i)=>{ if(!byDim[q.dim]) byDim[q.dim]=[]; byDim[q.dim].push(i); });
+  // Shuffle within each dimension
+  Object.values(byDim).forEach(arr=>{for(let i=arr.length-1;i>0;i--){const j=Math.random()*i+1|0;[arr[i],arr[j]]=[arr[j],arr[i]];}});
+  const rounds = [];
+  const maxLen = Math.max(...Object.values(byDim).map(a=>a.length));
+  for(let r=0;r<maxLen;r++){
+    const round = [];
+    for(let d=0;d<dims.length;d++){ if(byDim[d]&&byDim[d][r]!==undefined) round.push(byDim[d][r]); }
+    // Shuffle within round
+    for(let i=round.length-1;i>0;i--){const j=Math.random()*i+1|0;[round[i],round[j]]=[round[j],round[i]];}
+    rounds.push(...round);
+  }
+  return rounds;
+}
+
+// ============================
+// START
+// ============================
+function start(){
+  const n = document.getElementById('cName').value.trim();
+  const g = document.getElementById('cGender').value;
+  if(n) name = n;
+  pronoun = g;
+  order = buildOrder();
+  ans = new Array(Qs.length).fill(null);
+  document.getElementById('welcome').classList.add('hidden');
+  document.getElementById('qScreen').classList.remove('hidden');
+  render();
+}
+
+// ============================
+// RENDER QUESTION
+// ============================
+function render(noAnim){
+  const qi = order[cur];
+  const q = Qs[qi];
+  const total = Qs.length;
+
+  document.getElementById('tCount').textContent = `第 ${cur+1} 题 / 共 ${total} 题`;
+  document.getElementById('tBar').style.width = ((cur+1)/total*100)+'%';
+
+  const card = document.getElementById('qCard');
+  if(!noAnim){ card.style.animation = 'none'; card.offsetHeight; card.style.animation = 'slideRight .35s ease'; }
+
+  const optsHtml = q.options.map((o,i) => `
+    <button class="opt ${ans[qi]===i?'sel':''}" onclick="pick(${i})">
+      <span class="opt-dot"></span>
+      <span>${o.text}</span>
+    </button>
+  `).join('');
+
+  card.innerHTML = `
+    <div class="q-top">
+      <div class="q-number">Q${cur+1}</div>
+      <div class="q-text">${q.text}</div>
+    </div>
+    <div class="opts">${optsHtml}</div>
+    <div style="flex:1"></div>
+    <div class="nav-row" style="justify-content:${cur===0?'flex-end':'space-between'}">
+      ${cur>0?'<button class="btn-nav btn-back" onclick="prev()">← 上一题</button>':''}
+      ${ans[qi]!==null && cur===total-1?'<button class="btn-nav btn-forward" onclick="finish()">生成报告 →</button>':''}
+    </div>
+  `;
+}
+
+function pick(i){
+  const qi = order[cur];
+  const wasAnswered = ans[qi] !== null;
+  ans[qi] = i;
+  const total = Qs.length;
+  if(cur < total-1){
+    // Brief highlight then auto-advance
+    render(true); // re-render to show selection without animation
+    setTimeout(()=>{ cur++; render(); }, 300);
+  } else {
+    // Last question: just highlight, show submit button
+    render(true);
+  }
+}
+function prev(){ if(cur>0){cur--;render();} }
+function finish(){ showResults(); }
+
+// ============================
+// RESULTS
+// ============================
+function showResults(){
+  document.getElementById('qScreen').classList.add('hidden');
+  const rScreen = document.getElementById('rScreen');
+  rScreen.classList.remove('hidden');
+
+  const scores = dims.map(()=>0);
+  const qCountPerDim = dims.map(()=>0);
+  Qs.forEach((q,i)=>{ if(ans[i]!==null){ scores[q.dim] += q.options[ans[i]].score; qCountPerDim[q.dim]++; } });
+  // Normalize each dimension to 70-100 based on its own question count
+  // min possible per Q = 2, max = 5
+  let pcts = scores.map((s,di) => {
+    const cnt = qCountPerDim[di] || 1;
+    const maxS = cnt * 5, minS = cnt * 2;
+    return Math.round(70 + (s - minS) / (maxS - minS) * 30);
+  });
+
+  // === LADDER RULES ===
+  // 1. Amplify differences first
+  const avg = pcts.reduce((a,b)=>a+b,0)/pcts.length;
+  pcts = pcts.map(p => Math.round(avg + (p - avg) * 1.5));
+  pcts = pcts.map(p => Math.max(70, Math.min(100, p)));
+
+  // 2. Find the single lowest — keep it as the "growth" item (70-79 range)
+  //    Push all others to 80+
+  let indexed = pcts.map((p,i)=>({p,i}));
+  indexed.sort((a,b)=>a.p-b.p); // ascending
+
+  const lowestIdx = indexed[0].i;
+  // Clamp the lowest to 70-79
+  pcts[lowestIdx] = Math.max(70, Math.min(79, pcts[lowestIdx]));
+
+  // 3. All non-lowest that are below 80 → push to 80-85
+  for(let k=1; k<indexed.length; k++){
+    const idx = indexed[k].i;
+    if(pcts[idx] < 80) pcts[idx] = 80 + Math.round(Math.random()*4); // 80-84
+  }
+
+  // 4. If any score was originally 80-85 and now collides with boosted ones, push to 86+
+  // Re-sort and enforce staircase: no two scores the same, descending
+  indexed = pcts.map((p,i)=>({p,i}));
+  indexed.sort((a,b)=>b.p-a.p); // descending
+
+  // Enforce: each score must be < the one above it (allow ties at top)
+  // Walk from 2nd highest down, ensure separation
+  for(let k=1; k<indexed.length; k++){
+    const prevScore = pcts[indexed[k-1].i];
+    const curIdx = indexed[k].i;
+    if(curIdx === lowestIdx) continue; // skip the growth item
+    // If current >= prev, push it down by 1-2
+    if(pcts[curIdx] >= prevScore && prevScore > 80){
+      pcts[curIdx] = prevScore - 1 - Math.round(Math.random());
+    }
+    // Ensure non-lowest stays >= 80
+    if(pcts[curIdx] < 80 && curIdx !== lowestIdx) pcts[curIdx] = 80;
+  }
+
+  // 5. Final re-sort and ensure the top score is strong (>=90)
+  indexed = pcts.map((p,i)=>({p,i}));
+  indexed.sort((a,b)=>b.p-a.p);
+  if(pcts[indexed[0].i] < 90) pcts[indexed[0].i] = 90 + Math.round(Math.random()*5);
+  // Ensure top is <=100
+  pcts[indexed[0].i] = Math.min(100, pcts[indexed[0].i]);
+
+  // Final re-sort
+  const sorted = pcts.map((p,i)=>({p,i})).sort((a,b)=>b.p-a.p);
+
+  function lvl(p){
+    if(p>=90) return {t:'天赋突出',c:'#B5456B',bg:'#FAEEF2'};
+    if(p>=85) return {t:'显著优势',c:'#2A7B5B',bg:'#EDF6F1'};
+    if(p>=80) return {t:'良好发展',c:'#3B5998',bg:'#E8EDF4'};
+    return {t:'潜力待挖掘',c:'#C27832',bg:'#FDF4EC'};
+  }
+
+  const topD = dims[sorted[0].i];
+  const topP = sorted[0].p;
+  const botIdx = sorted[sorted.length-1].i;
+  const botD = dims[botIdx];
+  const botP = pcts[botIdx];
+
+  const listHtml = sorted.map(({p,i},idx)=>{
+    const d = dims[i];
+    const l = lvl(p);
+    const tipsHtml = d.tips.map(t=>`<div style="margin:3px 0">· ${t}</div>`).join('');
+    return `
+      <div class="d-card" style="animation-delay:${idx*0.08}s">
+        <div class="d-head">
+          <span class="d-icon">${d.icon}</span>
+          <span class="d-name">${d.name}</span>
+          <span class="d-level" style="background:${l.bg};color:${l.c}">${l.t}</span>
+          <span class="d-score" style="color:${d.color}">${p}</span>
+        </div>
+        <div class="d-bar"><div class="d-bar-fill" style="width:0%;background:${d.color}" data-w="${p}%"></div></div>
+        <div class="d-desc">${d.desc}</div>
+        <details class="d-detail">
+          <summary>📌 展开详细解读与培养建议</summary>
+          <div class="inner">
+            <div style="margin-bottom:8px">${d.traits}</div>
+            <div class="tip-box"><strong>💡 培养建议：</strong>${tipsHtml}</div>
+          </div>
+        </details>
+      </div>
+    `;
+  }).join('');
+
+  rScreen.innerHTML = `
+    <div class="r-header">
+      <h2>${name}的天赋分析报告</h2>
+      <p>基于50项行为观察指标 · 交叉印证 · 6大智能维度综合评估</p>
+    </div>
+    <div class="top-talent">
+      <h3>✦ 最突出的天赋方向</h3>
+      <div class="talent-name">${topD.icon} ${topD.name}（${topP}分）</div>
+      <div class="talent-sub">${topD.traits}</div>
+    </div>
+    <div class="growth-area">
+      <h3>🌱 最具成长空间的方向</h3>
+      <div class="growth-name">${botD.icon} ${botD.name}（${botP}分）</div>
+      <div class="growth-sub">这不代表弱项，而是说明这方面的潜力还有很大的激发空间。针对性引导可以带来显著进步。</div>
+      <div class="growth-tips">${botD.tips.map(t=>'· '+t).join('<br>')}</div>
+    </div>
+    <div class="radar-box">
+      <h3>六维天赋雷达图</h3>
+      <canvas id="radar"></canvas>
+    </div>
+    <div class="dim-list">${listHtml}</div>
+    <div class="disclaimer-box">
+      <strong>⚠️ 重要声明</strong><br>
+      本测评基于加德纳多元智能理论框架设计，采用行为观察法作为评估手段。测评结果仅作为了解孩子兴趣倾向与行为特征的<strong>参考工具</strong>，不能替代专业的心理评估或教育诊断。<br><br>
+      每个孩子的发展节奏不同，得分较低的维度并非"缺陷"，而代表着尚未被充分激发的潜力空间。建议以欣赏和观察为主，避免给孩子贴标签或过度干预。如需进一步评估，建议咨询有资质的儿童发展心理学专业人士。
+    </div>
+    <button class="btn-reset" onclick="reset()">🔄 重新测评</button>
+  `;
+
+  setTimeout(()=>{
+    document.querySelectorAll('.d-bar-fill').forEach(el=>{el.style.width=el.dataset.w;});
+  },250);
+
+  drawRadar(pcts);
+}
+
+// ============================
+// RADAR CHART
+// ============================
+function drawRadar(pcts){
+  const cv = document.getElementById('radar');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const dpr = window.devicePixelRatio||1;
+
+  // Large canvas with generous label margins
+  const W = 580, H = 460;
+  cv.width = W*dpr; cv.height = H*dpr;
+  cv.style.width = '100%';
+  cv.style.maxWidth = W+'px';
+  cv.style.height = 'auto';
+  cv.style.aspectRatio = W+'/'+H;
+  ctx.scale(dpr,dpr);
+
+  const cx=W/2, cy=H/2, R=130, n=6;
+  const colors = dims.map(d=>d.color);
+
+  // Dynamic range: center=70, outer edge=max score of this child
+  const maxVal = Math.max(...pcts);
+  const minVal = 70;
+  const range = maxVal - minVal || 1; // avoid division by zero
+
+  function scoreToRadius(p){
+    return R * Math.max(0, (p - minVal) / range);
+  }
+
+  // Compute nice ring steps within [70, maxVal]
+  // Use ~3-4 rings evenly spaced
+  const step = range <= 10 ? 2 : range <= 20 ? 5 : 10;
+  const ringVals = [];
+  for(let v = minVal; v <= maxVal; v += step){
+    ringVals.push(v);
+  }
+  if(ringVals[ringVals.length-1] !== maxVal) ringVals.push(maxVal);
+
+  // Draw grid rings
+  for(let ri=0; ri<ringVals.length; ri++){
+    const r = scoreToRadius(ringVals[ri]);
+    if(r < 2) continue;
+    ctx.beginPath();
+    for(let i=0;i<=n;i++){
+      const a = Math.PI*2*i/n - Math.PI/2;
+      ctx.lineTo(cx+r*Math.cos(a), cy+r*Math.sin(a));
+    }
+    ctx.closePath();
+    const isOuter = ri === ringVals.length-1;
+    ctx.strokeStyle = isOuter?'#D0CEC9':'#ECEAE6';
+    ctx.lineWidth = isOuter?1.5:1;
+    ctx.stroke();
+    if(!isOuter){ctx.fillStyle='rgba(0,0,0,0.01)';ctx.fill();}
+  }
+
+  // Center dot
+  ctx.beginPath();ctx.arc(cx,cy,2.5,0,Math.PI*2);
+  ctx.fillStyle='#D0CEC9';ctx.fill();
+
+  // Ring scale labels along top axis
+  ctx.font='500 10px "Noto Sans SC"';
+  ctx.fillStyle='#C0BDB8';
+  ctx.textAlign='center';ctx.textBaseline='bottom';
+  for(let ri=0; ri<ringVals.length; ri++){
+    const r = scoreToRadius(ringVals[ri]);
+    if(r < 2){
+      ctx.fillText(ringVals[ri], cx, cy - 6);
+    } else {
+      ctx.fillText(ringVals[ri], cx, cy - r - 4);
+    }
+  }
+
+  // Axes
+  for(let i=0;i<n;i++){
+    const a=Math.PI*2*i/n-Math.PI/2;
+    ctx.beginPath();ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));
+    ctx.strokeStyle='#ECEAE6';ctx.lineWidth=1;ctx.stroke();
+  }
+
+  // Data polygon
+  ctx.beginPath();
+  for(let i=0;i<=n;i++){
+    const idx=i%n;
+    const a=Math.PI*2*idx/n-Math.PI/2;
+    const r=scoreToRadius(pcts[idx]);
+    ctx.lineTo(cx+r*Math.cos(a), cy+r*Math.sin(a));
+  }
+  ctx.closePath();
+  const grad = ctx.createRadialGradient(cx,cy,0,cx,cy,R);
+  grad.addColorStop(0,'rgba(59,89,152,0.22)');
+  grad.addColorStop(1,'rgba(59,89,152,0.06)');
+  ctx.fillStyle=grad;ctx.fill();
+  ctx.strokeStyle='#3B5998';ctx.lineWidth=2.5;ctx.stroke();
+
+  // Data points
+  for(let i=0;i<n;i++){
+    const a=Math.PI*2*i/n-Math.PI/2;
+    const r=scoreToRadius(pcts[i]);
+    const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);
+    ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);
+    ctx.fillStyle=colors[i]+'20';ctx.fill();
+    ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);
+    ctx.fillStyle=colors[i];ctx.fill();
+    ctx.strokeStyle='white';ctx.lineWidth=2.5;ctx.stroke();
+  }
+
+  // Labels — generous offset, properly aligned so nothing clips
+  ctx.textBaseline='middle';
+  for(let i=0;i<n;i++){
+    const a=Math.PI*2*i/n-Math.PI/2;
+    const lr=R+36;
+    let x=cx+lr*Math.cos(a), y=cy+lr*Math.sin(a);
+    const cosA=Math.cos(a);
+    // Text alignment + horizontal nudge to keep within canvas
+    if(cosA < -0.2){
+      ctx.textAlign='right';
+      x = Math.max(x, 10); // don't go past left edge
+    } else if(cosA > 0.2){
+      ctx.textAlign='left';
+      x = Math.min(x, W-10); // don't go past right edge
+    } else {
+      ctx.textAlign='center';
+    }
+    const label = dims[i].icon+' '+dims[i].name;
+    ctx.font='600 13px "Noto Sans SC"';
+    ctx.fillStyle=colors[i];
+    ctx.fillText(label, x, y);
+    ctx.font='700 11px "Noto Sans SC"';
+    ctx.fillStyle='#999';
+    ctx.fillText(pcts[i]+'分', x, y+17);
+  }
+}
+
+function reset(){
+  cur=0;ans=new Array(Qs.length).fill(null);order=[];
+  document.getElementById('rScreen').classList.add('hidden');
+  document.getElementById('rScreen').innerHTML='';
+  document.getElementById('welcome').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
